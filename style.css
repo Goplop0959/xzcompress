@@ -1,24 +1,10 @@
-:root {
-  --bg: #0b0c10;
-  --panel: #111318;
-  --panel-hover: #16181d;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --border: #1e293b;
-  --code-bg: #0f172a;
-  --success: #22c55e;
-  --error: #ef4444;
-}
-
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: #0b0c10;
+  color: #e2e8f0;
   line-height: 1.6;
   height: 100%;
 }
@@ -28,37 +14,37 @@ header {
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
+  background: #111318;
+  border-bottom: 1px solid #1e293b;
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
-header img { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); }
+header img { width: 32px; height: 32px; border-radius: 6px; border: 1px solid #1e293b; }
 header h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.5px; }
 
 main { max-width: 820px; margin: 32px auto; padding: 0 20px; min-height: 60vh; }
 main.home { padding-top: 40px; }
 
-h2 { font-size: 1.5rem; margin-top: 0; color: var(--accent); }
-h3 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--muted); }
+h2 { font-size: 1.5rem; margin-top: 0; color: #38bdf8; }
+h3 { font-size: 1.1rem; margin: 22px 0 8px; color: #94a3b8; }
 p { margin: 8px 0; color: #cbd5e1; }
 
-a { color: var(--accent); text-decoration: none; }
+a { color: #38bdf8; text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  background: var(--code-bg);
+  background: #0f172a;
   padding: 1px 6px;
   border-radius: 4px;
   font-size: 0.9em;
-  color: var(--accent-hover);
+  color: #7dd3fc;
 }
 
 pre {
-  background: var(--code-bg);
+  background: #0f172a;
   color: #c9d1d9;
   padding: 16px;
   border-radius: 8px;
@@ -67,11 +53,11 @@ pre {
   line-height: 1.45;
   white-space: pre-wrap;
   word-break: break-word;
-  border: 1px solid var(--border);
+  border: 1px solid #1e293b;
 }
 
 button {
-  background: var(--accent);
+  background: #38bdf8;
   color: #00151c;
   border: none;
   padding: 6px 14px;
@@ -82,7 +68,7 @@ button {
   margin-left: 6px;
 }
 
-button:hover { background: var(--accent-hover); }
+button:hover { background: #7dd3fc; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 form {
@@ -91,8 +77,8 @@ form {
   flex-wrap: wrap;
   margin: 16px 0;
   padding: 16px;
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: #111318;
+  border: 1px solid #1e293b;
   border-radius: 8px;
 }
 
@@ -100,25 +86,23 @@ input[type="text"] {
   flex: 1 1 260px;
   min-width: 200px;
   padding: 8px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid #1e293b;
   border-radius: 6px;
   font-size: 0.95rem;
-  background: var(--bg);
-  color: var(--text);
+  background: #0b0c10;
+  color: #e2e8f0;
 }
 
-input[type="text"]::placeholder { color: var(--muted); }
+input[type="text"]::placeholder { color: #94a3b8; }
 
 ul { margin: 8px 0 16px; padding-left: 20px; }
 li { margin: 6px 0; color: #cbd5e1; }
 
-#api-header {
-  margin-bottom: 12px;
-}
+#api-header { margin-bottom: 12px; }
 
 .api-note {
   font-size: 0.85rem;
-  color: var(--muted);
+  color: #94a3b8;
   margin-top: 6px;
 }
 
@@ -128,25 +112,22 @@ li { margin: 6px 0; color: #cbd5e1; }
   padding: 0 20px;
 }
 
-.raw-mode pre {
-  margin: 0;
-}
-
+.raw-mode pre { margin: 0; }
 .raw-mode p {
   margin-top: 12px;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 footer {
   padding: 24px;
   font-size: 0.85rem;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  background: var(--panel);
+  color: #94a3b8;
+  border-top: 1px solid #1e293b;
+  background: #111318;
 }
 
-footer a { color: var(--accent); }
+footer a { color: #38bdf8; }
 
 @media (max-width: 600px) {
   main { margin: 16px auto; padding: 0 12px; }

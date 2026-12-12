@@ -55,13 +55,25 @@ function renderJsonBlock(container, data, raw) {
   if (raw) {
     container.classList.add("raw-mode");
     const note = document.createElement("p");
-    note.textContent = "Raw JSON output (&raw=true)";
+    note.textContent = "Raw JSON output (&raw=true) — copy the JSON between the markers below";
     container.appendChild(note);
+    const start = document.createElement("p");
+    start.style.margin = "0";
+    start.style.fontFamily = "monospace";
+    start.style.color = "#94a3b8";
+    start.textContent = "___JSON_START___";
+    container.appendChild(start);
     const pre = document.createElement("pre");
     pre.textContent = JSON.stringify(data, null, 2);
     container.appendChild(pre);
+    const end = document.createElement("p");
+    end.style.margin = "0";
+    end.style.fontFamily = "monospace";
+    end.style.color = "#94a3b8";
+    end.textContent = "___JSON_END___";
+    container.appendChild(end);
     const hint = document.createElement("p");
-    hint.textContent = "View source / raw: " + location.href.replace(/[?&]raw=true|raw=true&?/, "");
+    hint.textContent = "Roblox HttpService: split the response on '___JSON_START___' and '___JSON_END___' to get pure JSON.";
     hint.style.fontSize = "0.8rem";
     hint.style.opacity = "0.6";
     container.appendChild(hint);
@@ -87,11 +99,24 @@ function renderError(container, message, raw) {
   if (raw) {
     container.classList.add("raw-mode");
     const note = document.createElement("p");
-    note.textContent = "Raw JSON output (&raw=true)";
+    note.textContent = "Raw JSON output (&raw=true) — copy the JSON between the markers below";
     container.appendChild(note);
+    const start = document.createElement("p");
+    start.style.margin = "0";
+    start.style.fontFamily = "monospace";
+    start.style.color = "#94a3b8";
+    start.textContent = "___JSON_START___";
+    container.appendChild(start);
     const pre = document.createElement("pre");
+    pre.style.color = "#ef4444";
     pre.textContent = JSON.stringify({ error: message }, null, 2);
     container.appendChild(pre);
+    const end = document.createElement("p");
+    end.style.margin = "0";
+    end.style.fontFamily = "monospace";
+    end.style.color = "#94a3b8";
+    end.textContent = "___JSON_END___";
+    container.appendChild(end);
     return;
   }
   const pre = document.createElement("pre");
