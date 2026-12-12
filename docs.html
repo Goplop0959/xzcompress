@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docs · xzcompress</title>
+<style>
+:root {
+  --bg: #0b0c10;
+  --panel: #15171f;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --border: #1e293b;
+  --code-bg: #0f172a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+header img { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); }
+header h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.5px; }
+main { max-width: 820px; margin: 32px auto; padding: 0 20px; }
+h2 { font-size: 1.5rem; margin-top: 0; color: var(--accent); }
+h3 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--muted); }
+p { margin: 8px 0; color: #cbd5e1; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: var(--code-bg);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--accent-hover);
+}
+pre {
+  background: var(--code-bg);
+  color: #c9d1d9;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.85rem; }
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #00151c;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 8px;
+  display: inline-block;
+}
+.btn:hover { background: var(--accent-hover); }
+.note {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+.icon-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+footer {
+  padding: 24px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+</style>
+</head>
+<body>
+<header>
+  <img class="icon-img" src="https://raw.githubusercontent.com/Goplop0959/EKF/refs/heads/main/cutecat.png" alt="icon" />
+  <h1>xzcompress API</h1>
+</header>
+<main>
+<h2>xzcompress — XZ Compression API</h2>
+<p>Client-side XZ compression and decompression API. Text is encoded/decoded with <code>CustomDeterministicEncoder</code> (a JavaScript port of <code>CustomEncoder.py</code>). All responses are JSON. Compression is performed with WebAssembly (lzma-wasm).</p>
+
+<div class="note">
+  <strong>Encoding note.</strong> The <code>text</code> parameter for <code>/compress/string</code> must already be encoded with <code>CustomDeterministicEncoder</code> (from CustomEncoder.py). Use the encoder demo on the home page, or the Luau/Python equivalent, before calling the API.
+</div>
+
+<h3>Endpoints</h3>
+
+<h4>1. GET /compress/string?text={encodedtext}</h4>
+<p>Compresses CustomEncoded text using XZ and returns JSON.</p>
+<table>
+  <thead><tr><th>Query param</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>text</code></td><td>CustomEncoded text (output of <code>CustomDeterministicEncoder.encode</code>)</td></tr>
+  </tbody>
+</table>
+<pre>{
+  "Compressed": "Base64EncodedXZCompressedText",
+  "OriginalSize": 123,
+  "NewSize": 45,
+  "PercentCompressed": 63.41,
+  "SHA256HashOriginal": "sha256 of the raw decoded text",
+  "SHA256HashCompressed": "sha256 of the base64-encoded xz compressed text"
+}</pre>
+
+<h4>2. GET /decompress/compressed?xz=Base64EncodedXZCompressedText</h4>
+<p>Decompresses base64-encoded XZ data and returns JSON.</p>
+<table>
+  <thead><tr><th>Query param</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>xz</code></td><td>Base64-encoded XZ compressed text (the <code>Compressed</code> value from the compress endpoint)</td></tr>
+  </tbody>
+</table>
+<pre>{
+  "DecompressedString": "the original decoded text",
+  "SHA256HashCompressed": "sha256 of the base64-encoded xz compressed text (the <code>xz</code> parameter itself)",
+  "SHA256HashOriginal": "sha256 of the raw decompressed text"
+}</pre>
+
+<h3>Response fields</h3>
+<table>
+  <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>Compressed</code></td><td>Base64-encoded XZ compressed bytes</td></tr>
+    <tr><td><code>DecompressedString</code></td><td>Original text, not CustomEncoded</td></tr>
+    <tr><td><code>OriginalSize</code></td><td>Size of the original text in bytes (UTF-8)</td></tr>
+    <tr><td><code>NewSize</code></td><td>Size of the compressed bytes in bytes</td></tr>
+    <tr><td><code>PercentCompressed</code></td><td><code>(1 - NewSize / OriginalSize) * 100</code></td></tr>
+    <tr><td><code>SHA256HashOriginal</code></td><td>SHA-256 of the raw text (un-custom-encoded)</td></tr>
+    <tr><td><code>SHA256HashCompressed</code></td><td>SHA-256 of the base64-encoded XZ compressed text</td></tr>
+  </tbody>
+</table>
+
+<h3>Custom Deterministic Encoder</h3>
+<p>The encoder used for the <code>text</code> parameter is a deterministic, random-looking format:</p>
+<pre>Alphabet: ZHNgKuyjx7BvVlhRoqTJU5CtmwO0zSr8k2QEIAd416aXLnPMfDFs9WpGbcei3Y
+Block size: 16 chars per block (8 bytes per block)
+Format: 16 alphanumeric chars, blocks joined with "-"</pre>
+<p>The full source is in <code>custom-encoder.js</code> (port of CustomEncoder.py).</p>
+
+<a class="btn" href="/">Back to home</a>
+
+<footer>
+  <p>Icon: <a href="https://github.com/Goplop0959/EKF">Goplop0959/EKF</a> &middot; <a href="https://github.com/Goplop0959/xzcompress">GitHub repo</a></p>
+</footer>
+</main>
+</body>
+</html>

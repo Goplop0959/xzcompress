@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xzcompress</title>
+</head>
+<body>
+<header>
+  <img src="https://raw.githubusercontent.com/Goplop0959/EKF/refs/heads/main/cutecat.ico" alt="icon" />
+  <h1>xzcompress</h1>
+</header>
+<main id="output" class="home"></main>
+<footer id="footer"></footer>
+<script>
+window.__BASE = (() => {
+  const p = window.location.pathname;
+  if (p === "/xzcompress" || p.startsWith("/xzcompress/")) return "/xzcompress";
+  return "/";
+})();
+(function () {
+  const b = window.__BASE;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = b + "/style.css";
+  document.head.appendChild(link);
+  const icon = document.createElement("link");
+  icon.rel = "icon";
+  icon.href = "https://raw.githubusercontent.com/Goplop0959/EKF/refs/heads/main/cutecat.ico";
+  document.head.appendChild(icon);
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = b + "/app.js";
+  document.head.appendChild(s);
+})();
+document.addEventListener("DOMContentLoaded", () => {
+  const f = document.getElementById("footer");
+  if (f) f.innerHTML = `<p style="font-size:0.85rem;color:#6b7280"><a href="${window.__BASE}/docs">API docs (dark mode)</a> &middot; <a href="https://github.com/Goplop0959/xzcompress">GitHub repo</a></p>`;
+});
+</script>
+</body>
+</html>
