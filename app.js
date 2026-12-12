@@ -50,8 +50,23 @@ function setTitle(text) {
   if (h) h.textContent = text;
 }
 
-function renderJsonBlock(container, data) {
+function renderJsonBlock(container, data, raw) {
   container.innerHTML = "";
+  if (raw) {
+    container.classList.add("raw-mode");
+    const note = document.createElement("p");
+    note.textContent = "Raw JSON output (&raw=true)";
+    container.appendChild(note);
+    const pre = document.createElement("pre");
+    pre.textContent = JSON.stringify(data, null, 2);
+    container.appendChild(pre);
+    const hint = document.createElement("p");
+    hint.textContent = "View source / raw: " + location.href.replace(/[?&]raw=true|raw=true&?/, "");
+    hint.style.fontSize = "0.8rem";
+    hint.style.opacity = "0.6";
+    container.appendChild(hint);
+    return;
+  }
   const pre = document.createElement("pre");
   pre.textContent = JSON.stringify(data, null, 2);
   container.appendChild(pre);
@@ -67,20 +82,22 @@ function renderJsonBlock(container, data) {
   container.appendChild(btn);
 }
 
-function renderError(container, message, status) {
+function renderError(container, message, raw) {
   container.innerHTML = "";
+  if (raw) {
+    container.classList.add("raw-mode");
+    const note = document.createElement("p");
+    note.textContent = "Raw JSON output (&raw=true)";
+    container.appendChild(note);
+    const pre = document.createElement("pre");
+    pre.textContent = JSON.stringify({ error: message }, null, 2);
+    container.appendChild(pre);
+    return;
+  }
   const pre = document.createElement("pre");
-  pre.style.color = "#ff6b6b";
+  pre.style.color = "#ef4444";
   pre.textContent = JSON.stringify({ error: message }, null, 2);
   container.appendChild(pre);
-  if (status) {
-    const s = document.createElement("div");
-    s.style.marginTop = "8px";
-    s.style.fontSize = "0.85rem";
-    s.style.opacity = "0.7";
-    s.textContent = `Status: ${status}`;
-    container.appendChild(s);
-  }
 }
 
 function apiHeader(endpoint) {
@@ -101,11 +118,12 @@ const wasmReady = initWasm();
 async function handleCompress() {
   const params = new URLSearchParams(window.location.search);
   const text = params.get("text");
+  const raw = params.get("raw") === "true" || params.get("raw") === "1";
   const out = $("#output");
-  apiHeader("/compress/string?text={encodedtext}");
+  if (!raw) apiHeader("/compress/string?text={encodedtext}");
 
   if (text === null) {
-    renderError(out, 'Missing query parameter "text". Usage: GET ' + BASE + '/compress/string?text={encodedtext}');
+    renderError(out, 'Missing query parameter "text". Usage: GET ' + BASE + '/compress/string?text={encodedtext}&raw=true', raw);
     return;
   }
 
@@ -113,7 +131,7 @@ async function handleCompress() {
   try {
     original = CustomDeterministicEncoder.decode(text);
   } catch (e) {
-    renderError(out, `Invalid CustomEncoded text: ${e.message}`);
+    renderError(out, `Invalid CustomEncoded text: ${e.message}`, raw);
     return;
   }
 
@@ -139,20 +157,21 @@ async function handleCompress() {
       PercentCompressed: percent,
       SHA256HashOriginal: shaOriginal,
       SHA256HashCompressed: shaCompressed
-    });
+    }, raw);
   } catch (e) {
-    renderError(out, e.message);
+    renderError(out, e.message, raw);
   }
 }
 
 async function handleDecompress() {
   const params = new URLSearchParams(window.location.search);
   const xz = params.get("xz");
+  const raw = params.get("raw") === "true" || params.get("raw") === "1";
   const out = $("#output");
-  apiHeader("/decompress/compressed?xz=Base64EncodedXZCompressedText");
+  if (!raw) apiHeader("/decompress/compressed?xz=Base64EncodedXZCompressedText");
 
   if (xz === null) {
-    renderError(out, 'Missing query parameter "xz". Usage: GET ' + BASE + '/decompress/compressed?xz=Base64EncodedXZCompressedText');
+    renderError(out, 'Missing query parameter "xz". Usage: GET ' + BASE + '/decompress/compressed?xz=Base64EncodedXZCompressedText&raw=true', raw);
     return;
   }
 
@@ -173,9 +192,9 @@ async function handleDecompress() {
       DecompressedString: text,
       SHA256HashCompressed: shaCompressed,
       SHA256HashOriginal: shaOriginal
-    });
+    }, raw);
   } catch (e) {
-    renderError(out, e.message);
+    renderError(out, e.message, raw);
   }
 }
 
